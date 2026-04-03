@@ -1,0 +1,23 @@
+# Virtual Environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Whisper + AI cache (CRITICAL)
+.cache/
+*.pt
+
+# Media & temp uploads
+media/
+fastapi_service/temp/
+media_storage/
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
