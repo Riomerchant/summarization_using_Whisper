@@ -1,6 +1,6 @@
 # 🎙️ AI Transcriber & Summarizer
 
-A powerful web application that transcribes audio/video files and YouTube videos, then generates intelligent summaries using AI. Built with Django, FastAPI, OpenAI Whisper, and Google Gemini.
+A powerful web application that transcribes audio/video files and YouTube videos, then generates intelligent summaries using AI. Built with Django, FastAPI, OpenAI Whisper, and Mixtral LLM.
 
 ## ✨ Features
 
@@ -8,7 +8,7 @@ A powerful web application that transcribes audio/video files and YouTube videos
 - **YouTube Video Support** - Transcribe YouTube videos by simply providing the URL
 - **Multi-Language Support** - Transcribe in 99+ languages with automatic language detection
 - **Translate to English** - Extract audio from non-English content and translate to English
-- **AI Summaries** - Generate concise bullet-point summaries using Google Gemini AI
+- **AI Summaries** - Generate intelligent paragraph summaries using Mixtral LLM
 - **Result Caching** - Instant results on re-processing the same content
 - **Modern Web UI** - Clean, responsive interface with real-time status updates
 - **REST API** - Full API access for programmatic use
@@ -23,7 +23,7 @@ A powerful web application that transcribes audio/video files and YouTube videos
 
 ### AI/ML
 - **OpenAI Whisper** - State-of-the-art speech-to-text transcription
-- **Google Generative AI (Gemini 1.5 Flash)** - Intelligent summarization
+- **Mixtral** - Open-source LLM for intelligent summarization
 - **yt-dlp** - YouTube video download & extraction
 
 ### Frontend
@@ -42,7 +42,6 @@ See `requirements.txt` for full list. Key packages:
 - `django==6.0.2`
 - `fastapi==0.131.0`
 - `openai-whisper==20250625`
-- `google-generativeai==2.5.1`
 - `yt-dlp==2024.12.30`
 
 ## 🚀 Quick Start
@@ -78,16 +77,16 @@ sudo apt-get install ffmpeg
 
 ### 2. Environment Setup
 
-**Set up Gemini API (optional but recommended for better summaries):**
+**Set up Mixtral API (optional for enhanced summarization):**
 ```bash
 # Windows
-set GEMINI_API_KEY=your_gemini_api_key_here
+set MIXTRAL_API_KEY=your_mixtral_api_key_here
 
 # Linux/macOS
-export GEMINI_API_KEY=your_gemini_api_key_here
+export MIXTRAL_API_KEY=your_mixtral_api_key_here
 ```
 
-Get your free API key: https://aistudio.google.com/app/apikeys
+Get API access: https://console.mistral.ai/
 
 ### 3. Start Both Servers
 
@@ -253,7 +252,7 @@ Edit `django_backend/core/settings.py`:
 
 ### FastAPI Settings
 Edit `fastapi_service/main.py`:
-- `GEMINI_API_KEY` - Gemini AI API key
+- `MIXTRAL_API_KEY` - Mixtral LLM API key
 - `UPLOAD_DIR` - Temporary file directory
 - Model: Currently using `whisper-base` (lightweight)
 
@@ -274,8 +273,8 @@ Edit `fastapi_service/main.py`:
 - Use smaller Whisper model if needed (`whisper-tiny` for faster results)
 
 ### API Key Not Working
-- Verify GEMINI_API_KEY is set before starting servers
-- Get key from: https://aistudio.google.com/app/apikeys
+- Verify MIXTRAL_API_KEY is set before starting servers
+- Get key from: https://console.mistral.ai/
 - For Windows, use `set` command; for Linux/macOS, use `export`
 
 ### Database Errors
@@ -342,4 +341,4 @@ For issues, questions, or suggestions:
 
 ---
 
-**Made with ❤️ using Whisper + Gemini**
+**Made with ❤️ using Whisper + Mixtral**
